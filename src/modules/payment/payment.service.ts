@@ -45,8 +45,8 @@ const createStripeCheckoutSession = async (transactionId: string, amount: number
         quantity: 1,
       },
     ],
-    success_url: `${config.base_url}/api/payments/confirm?transactionId=${transactionId}&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${config.base_url}/api/payments/cancel?transactionId=${transactionId}`,
+    success_url: `${config.frontend_url}/payment/success?transactionId=${transactionId}&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${config.frontend_url}/payment/cancel?transactionId=${transactionId}`,
     metadata: { transactionId },
   });
 
